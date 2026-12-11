@@ -366,12 +366,10 @@ records. Only build catalog code and dependencies you trust.
 - For `@ontesseract/specboard-kit` on npm, authorize `ontesseract/specboard-kit` and
   `kit-release.yml` as the trusted publisher, require the `kit-release`
   environment, and allow direct `npm publish`. [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
-- npm only offers trusted publishing for a package that already exists, so the
-  first release (`kit-v0.1.0`) publishes with `NPM_TOKEN`: a granular npm token
-  with read and write on the `@ontesseract` scope and a short expiry, stored in
-  the public repository's `kit-release` environment. After it publishes, add
-  the trusted publisher above, set the package to require it and disallow
-  tokens, and delete both the secret and the token.
+- Releases publish only through the trusted publisher: the workflow's OIDC
+  identity, with no npm token. The first release (`kit-v0.1.0`, Dec 10 2026)
+  used a short-lived token, because npm offers trusted publishing only for a
+  package that already exists; that token and its secret are gone.
 
 Review `release-files.txt` when adding or removing files from the kit. The
 mirror contains exactly those paths.

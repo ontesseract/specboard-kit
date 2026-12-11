@@ -1,6 +1,6 @@
 {
   "name": "@ontesseract/specboard-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Draw, build and publish a Screens board from your own repository",
   "license": "MIT",
   "type": "module",

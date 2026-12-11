@@ -107,5 +107,3 @@ jobs:
         run: npm publish "$TARBALL" --provenance --access public --ignore-scripts --registry https://registry.npmjs.org/
         env:
           TARBALL: ${{ steps.validate.outputs.tarball }}
-          # Remove this fallback once npm trusted publishing is configured.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
