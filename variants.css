@@ -1,0 +1,16 @@
+/* The frame's own variants, in every design system's stylesheet. */
+/*
+ * `native:` is uniwind's platform variant, and the app uses it wherever the
+ * native build needs a different size than web — a taller control, a larger
+ * label. Tailwind here knows nothing about it, so every `native:` class in a
+ * drawing was being dropped and the device frames quietly rendered the web
+ * sizes. A phone or tablet frame stands for the native build; a desktop frame
+ * stands for web, where the variant correctly does not apply.
+ */
+@custom-variant native (&:where([data-device='phone'] *, [data-device='tablet'] *));
+/*
+ * `dark:` is the frame's theme, not the viewer's. Tailwind's default reads the
+ * browser's colour scheme, which is the board's chrome; a drawing class such
+ * as `dark:bg-ring/50` has to answer for the scheme the frame is drawn in.
+ */
+@custom-variant dark (&:where(.rn-root[data-theme='dark'] *));

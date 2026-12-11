@@ -1,0 +1,46 @@
+/*
+ * The default design-system contract: the shadcn semantic names, mapped
+ * onto the `--a-*` variables a frame sets from its design system's tokens.
+ */
+@theme inline {
+  --color-background: var(--a-background);
+  --color-foreground: var(--a-foreground);
+  --color-card: var(--a-card);
+  --color-card-foreground: var(--a-card-foreground);
+  --color-popover: var(--a-popover);
+  --color-popover-foreground: var(--a-popover-foreground);
+  --color-primary: var(--a-primary);
+  --color-primary-foreground: var(--a-primary-foreground);
+  --color-secondary: var(--a-secondary);
+  --color-secondary-foreground: var(--a-secondary-foreground);
+  --color-muted: var(--a-muted);
+  --color-muted-foreground: var(--a-muted-foreground);
+  --color-accent: var(--a-accent);
+  --color-accent-foreground: var(--a-accent-foreground);
+  --color-destructive: var(--a-destructive);
+  --color-destructive-foreground: var(--a-destructive-foreground);
+  --color-border: var(--a-border);
+  --color-input: var(--a-input);
+  --color-input-border: var(--a-input-border, var(--a-input));
+  --color-ring: var(--a-ring);
+  --color-sidebar: var(--a-sidebar, var(--a-card));
+  --color-sidebar-foreground: var(--a-sidebar-foreground, var(--a-foreground));
+  --color-sidebar-accent: var(--a-sidebar-accent, var(--a-accent));
+  --color-sidebar-accent-foreground: var(
+    --a-sidebar-accent-foreground,
+    var(--a-accent-foreground)
+  );
+  --color-sidebar-border: var(--a-sidebar-border, var(--a-border));
+  /*
+   * These fallbacks keep the full radius scale available to frames that
+   * only supply a base radius.
+   */
+  --radius-xs: var(--a-radius-xs, 2px);
+  --radius-sm: var(--a-radius-sm, 4px);
+  --radius-md: var(--a-radius-md, 6px);
+  --radius-lg: var(--a-radius-lg, var(--a-radius, 8px));
+  --radius-xl: var(--a-radius-xl, 12px);
+  --radius-2xl: var(--a-radius-2xl, 16px);
+  --radius-3xl: var(--a-radius-3xl, 20px);
+  --radius-4xl: var(--a-radius-4xl, 24px);
+}

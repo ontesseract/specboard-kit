@@ -1,0 +1,111 @@
+name: Publish the Screens kit to npm
+
+# npm provenance uses the public snapshot and its source commit.
+on:
+  push:
+    tags: ['kit-v*']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate and run npm publish in dry-run mode
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.18.0'
+      - name: Check the release tag
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [[ "$GITHUB_REF_TYPE" == tag || "$DRY_RUN" != true ]]; then
+            [[ "$GITHUB_REF" == "refs/tags/kit-v$version" ]] || { echo "Expected tag kit-v$version"; exit 1; }
+          fi
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm pack --pack-destination "$RUNNER_TEMP"
+      - if: ${{ env.DRY_RUN == 'true' }}
+        run: npm publish "$RUNNER_TEMP"/ontesseract-specboard-kit-*.tgz --dry-run --provenance --access public --ignore-scripts --registry https://registry.npmjs.org/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: kit-tarball
+          path: ${{ runner.temp }}/ontesseract-specboard-kit-*.tgz
+          if-no-files-found: error
+
+  publish:
+    if: ${{ github.repository == 'ontesseract/specboard-kit' && (github.event_name == 'push' || !inputs.dry_run) }}
+    needs: verify
+    environment: kit-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: kit-tarball
+          path: ${{ runner.temp }}/kit-tarball
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.18.0'
+          registry-url: https://registry.npmjs.org
+      - name: Validate the downloaded tarball
+        id: validate
+        run: |
+          set -euo pipefail
+          tarball="$RUNNER_TEMP/kit-tarball/ontesseract-specboard-kit-${GITHUB_REF#refs/tags/kit-v}.tgz"
+          global_modules="$(npm root --global)"
+          tar -xOf "$tarball" package/package.json | node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            import { createRequire } from "node:module";
+            import { join } from "node:path";
+            import { isDeepStrictEqual } from "node:util";
+
+            const [npmRoot, tarball] = process.argv.slice(1);
+            let packed, normalized;
+            try {
+              packed = JSON.parse(readFileSync(0, "utf8"));
+              // Also check the normalized metadata that npm publish uses.
+              const npmRequire = createRequire(join(npmRoot, "npm", "package.json"));
+              normalized = await npmRequire("pacote").manifest(tarball, {
+                cache: join(process.env.RUNNER_TEMP, "kit-validation-cache"),
+                fullMetadata: true,
+                fullReadJson: true,
+              });
+            } catch {
+              console.error("::error::The tarball must contain a valid package.json");
+              process.exit(1);
+            }
+            for (const pkg of [packed, normalized]) {
+              if (pkg?.name !== "@ontesseract/specboard-kit" || typeof pkg.version !== "string"
+                  || process.env.GITHUB_REF !== `refs/tags/kit-v${pkg.version}`) {
+                console.error("::error::The tarball must be @ontesseract/specboard-kit at the tagged version");
+                process.exit(1);
+              }
+              if (Object.hasOwn(pkg, "publishConfig") && !isDeepStrictEqual(pkg.publishConfig, { access: "public" })) {
+                console.error("::error::The tarball has unexpected publishConfig");
+                process.exit(1);
+              }
+            }
+          ' "$global_modules" "$tarball"
+          printf 'tarball=%s\n' "$tarball" >> "$GITHUB_OUTPUT"
+      - name: Publish the validated tarball
+        run: npm publish "$TARBALL" --provenance --access public --ignore-scripts --registry https://registry.npmjs.org/
+        env:
+          TARBALL: ${{ steps.validate.outputs.tarball }}
+          # Remove this fallback once npm trusted publishing is configured.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

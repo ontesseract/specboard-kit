@@ -1,0 +1,633 @@
+@import 'tailwindcss';
+
+/*
+ * Two token sets share one stylesheet.
+ *
+ * `--sb-*` is the board's own chrome: rail, strip, toolbar, record panel. It
+ * follows the viewer's colour scheme.
+ *
+ * `--a-*` is the app under review. A device frame sets every one of these from
+ * the app's tenant config for the theme being shown, so `bg-background` inside
+ * a frame is that app's ground in that theme, and the class strings a screen
+ * author copies out of their app mean the same thing here.
+ */
+@import '../variants.css';
+@import '../shadcn-theme.css';
+
+@theme inline {
+  --color-sb-bg: var(--sb-bg);
+  --color-sb-paper: var(--sb-paper);
+  --color-sb-paper-2: var(--sb-paper-2);
+  --color-sb-ink: var(--sb-ink);
+  --color-sb-ink-2: var(--sb-ink-2);
+  --color-sb-ink-3: var(--sb-ink-3);
+  --color-sb-line: var(--sb-line);
+  --color-sb-line-2: var(--sb-line-2);
+  --color-sb-accent: var(--sb-accent);
+  --color-sb-accent-ink: var(--sb-accent-ink);
+  --color-sb-accent-t: var(--sb-accent-t);
+  --color-sb-mark: var(--sb-mark);
+  --color-sb-mark-ink: var(--sb-mark-ink);
+  --color-sb-mark-t: var(--sb-mark-t);
+  --color-sb-canvas: var(--sb-canvas);
+  --color-sb-canvas-dot: var(--sb-canvas-dot);
+  --color-sb-surface: var(--sb-surface);
+  --color-sb-surface-2: var(--sb-surface-2);
+  --color-sb-surface-3: var(--sb-surface-3);
+  --color-sb-line-strong: var(--sb-line-strong);
+  --color-sb-accent-hover: var(--sb-accent-hover);
+  --color-sb-accent-soft: var(--sb-accent-soft);
+  --color-sb-on-accent: var(--sb-on-accent);
+  --color-sb-attn: var(--sb-attn);
+  --color-sb-attn-t: var(--sb-attn-t);
+  --color-sb-drawn: var(--sb-drawn);
+  --color-sb-drawn-t: var(--sb-drawn-t);
+  --color-sb-covered: var(--sb-covered);
+  --color-sb-covered-t: var(--sb-covered-t);
+  --color-sb-checked: var(--sb-checked);
+  --color-sb-checked-t: var(--sb-checked-t);
+  --color-sb-danger: var(--sb-danger);
+  --color-sb-danger-t: var(--sb-danger-t);
+  --font-sb-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sb-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-app:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue',
+    Helvetica, Arial, sans-serif;
+
+}
+
+@layer base {
+  /* Shared colors for board controls and requirement states. */
+  :root {
+    --sb-canvas: #f5f6f8;
+    --sb-canvas-dot: #d5d9e0;
+    --sb-surface: #ffffff;
+    --sb-surface-2: #f0f2f5;
+    --sb-surface-3: #e6e9ee;
+    --sb-line: #e2e5ea;
+    --sb-line-strong: #cdd2da;
+    --sb-ink: #15171c;
+    --sb-ink-2: #474e5b;
+    --sb-ink-3: #5f6674;
+    --sb-accent: #4051d0;
+    --sb-accent-hover: #3443b5;
+    --sb-accent-soft: #eceffd;
+    --sb-accent-ink: #3241ad;
+    --sb-on-accent: #ffffff;
+    --sb-attn: #975700;
+    --sb-attn-t: #fcf1dc;
+    --sb-drawn: #0a6aa0;
+    --sb-drawn-t: #e4f2fa;
+    --sb-covered: #0d7368;
+    --sb-covered-t: #e0f4f1;
+    --sb-checked: #16793d;
+    --sb-checked-t: #e5f5eb;
+    --sb-danger: #c2302a;
+    --sb-danger-t: #fdebea;
+    --sb-mark: #b86e00;
+    /* Aliases: the names the board's classes were written with */
+    --sb-bg: var(--sb-canvas);
+    --sb-paper: var(--sb-surface);
+    --sb-paper-2: var(--sb-surface-2);
+    --sb-line-2: var(--sb-line);
+    --sb-accent-t: var(--sb-accent-soft);
+    --sb-mark-ink: var(--sb-attn);
+    --sb-mark-t: var(--sb-attn-t);
+    --sb-e1: 0 1px 2px rgb(16 18 24 / 0.06), 0 1px 3px rgb(16 18 24 / 0.1);
+    --sb-e2: 0 1px 2px rgb(16 18 24 / 0.06), 0 8px 24px rgb(16 18 24 / 0.1);
+    --sb-e-device: 0 2px 4px rgb(16 18 24 / 0.06), 0 24px 48px -12px rgb(16 18 24 / 0.18);
+    color-scheme: light;
+  }
+  :root[data-theme='dark'],
+  :root:not([data-theme='light']).system-dark {
+    --sb-canvas: #0c0d10;
+    --sb-canvas-dot: #22252c;
+    --sb-surface: #141619;
+    --sb-surface-2: #1b1e23;
+    --sb-surface-3: #252930;
+    --sb-line: #272b33;
+    --sb-line-strong: #353a44;
+    --sb-ink: #eceef1;
+    --sb-ink-2: #b5bac4;
+    --sb-ink-3: #9097a4;
+    --sb-accent: #8f9bff;
+    --sb-accent-hover: #a6afff;
+    --sb-accent-soft: #1e2246;
+    --sb-accent-ink: #b8c0ff;
+    --sb-on-accent: #0c0d10;
+    --sb-attn: #eeb04a;
+    --sb-attn-t: #2a2111;
+    --sb-drawn: #5db7ea;
+    --sb-drawn-t: #0f2433;
+    --sb-covered: #4cc9b8;
+    --sb-covered-t: #0f2724;
+    --sb-checked: #4fc57e;
+    --sb-checked-t: #11261a;
+    --sb-danger: #f2766f;
+    --sb-danger-t: #2c1616;
+    --sb-mark: #eeb04a;
+    --sb-e1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --sb-e2: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+    --sb-e-device: 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 48px -12px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+
+  /* A segmented control's chosen option: raised on the track, surface-3 in
+     the dark (design/10 B4). The viewer's theme, not the frame's. */
+  .sb-seg-on {
+    background: var(--sb-surface);
+    box-shadow: var(--sb-e1);
+  }
+  :root[data-theme='dark'] .sb-seg-on,
+  :root:not([data-theme='light']).system-dark .sb-seg-on {
+    background: var(--sb-surface-3);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--sb-bg);
+    color: var(--sb-ink);
+    font-family: var(--font-sb-sans);
+    font-size: 13px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /*
+   * React Native's box model, on the web. A View is a column flexbox that
+   * never grows past its container; a Text is a block with no margins that
+   * inherits its size from the class string on it. The screens are written
+   * against these two, so an Expo className reads the same here.
+   */
+  .rn-view {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+    flex-shrink: 0;
+    border-style: solid;
+    border-width: 0;
+  }
+  .rn-text {
+    display: block;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: var(--font-app);
+    color: var(--a-foreground);
+  }
+  /* A nested `Text`: inline, inheriting its parent's colour and family. */
+  .rn-text-inline {
+    display: inline;
+    margin: 0;
+    box-sizing: border-box;
+  }
+  .rn-root {
+    font-family: var(--font-app);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--a-foreground);
+    background: var(--a-background);
+  }
+}
+
+@layer components {
+  /* A changed region, outlined only while the changes overlay is on. */
+  .board-change {
+    position: relative;
+  }
+  .board-changes-on .board-change {
+    outline: 2px dashed var(--sb-mark);
+    outline-offset: 4px;
+  }
+  .board-changes-on .board-change::before {
+    content: attr(data-change);
+    position: absolute;
+    left: -10px;
+    top: -10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--sb-mark);
+    color: #1f1500;
+    font: 700 10px/18px var(--font-sb-mono);
+    text-align: center;
+    z-index: 5;
+  }
+  /*
+   * A named region of a drawing.
+   *
+   * The outline is drawn outside the box so the drawing's own layout is
+   * untouched — a callout that nudged what it marks would make the board show
+   * a screen the app will not have. `walk` paints no outline at all: it is for
+   * trying the frame, not for reading it.
+   */
+  /* A shell part that goes somewhere while the board is walked. */
+  .board-go {
+    cursor: pointer;
+  }
+  .board-go:focus-visible {
+    outline: 2px solid var(--sb-accent);
+    outline-offset: -2px;
+  }
+
+  .board-callout {
+    position: relative;
+  }
+  .board-callout-live {
+    cursor: pointer;
+  }
+  /* The keyboard's handle on a region: present to focus and to a screen
+     reader, invisible to the eye; the region shows the focus instead. */
+  .board-callout-key {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .board-callout:has(> .board-callout-key:focus-visible) {
+    outline: 2px solid var(--sb-accent);
+    outline-offset: -2px;
+  }
+  /*
+   * Drawn inside the box, not around it.
+   *
+   * A band that runs the full width of the frame has nothing outside it: an
+   * outline offset outwards and a badge hung off the top-left corner are both
+   * clipped by the frame's own overflow, which is exactly what happened to the
+   * readout and the keys. Inside, a region is marked the same whether it is
+   * inset or full-bleed.
+   */
+  .board-callout-marked {
+    outline: 1.5px dashed var(--sb-accent);
+    outline-offset: -1.5px;
+  }
+  .board-callout-marked::before {
+    content: attr(data-callout-number);
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    background: var(--sb-accent);
+    color: #ffffff;
+    font: 700 10px/17px var(--font-sb-mono);
+    text-align: center;
+    z-index: 6;
+  }
+  .board-callout-marked:hover {
+    outline-style: solid;
+    background: color-mix(in srgb, var(--sb-accent) 8%, transparent);
+  }
+  .board-callout-active.board-callout-marked {
+    outline-style: solid;
+    outline-width: 2px;
+    outline-offset: -2px;
+    background: color-mix(in srgb, var(--sb-accent) 12%, transparent);
+  }
+  /*
+   * A scrollable region inside a device frame.
+   *
+   * The frame is a fixed number of points, so anything taller than the screen
+   * has to scroll here exactly as it scrolls on the device — otherwise a long
+   * page is simply cut off at the frame's edge and the drawing lies about what
+   * fits. The bar itself is hidden, because a desktop scrollbar down the side
+   * of a phone is chrome the phone does not have; the wheel, the trackpad and
+   * the keyboard all still work.
+   */
+  .rn-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .rn-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  /*
+   * A region that scrolls sideways as well.
+   *
+   * React Native's horizontal `ScrollView` has no default here to copy, and
+   * `rn-scroll` deliberately hides the x axis so a drawing cannot leak
+   * sideways by accident. But content that is genuinely wider than the frame —
+   * a twelve-seat row on a phone, a reservation grid on a tablet — has to be
+   * reachable, and clipping it means the seats and columns on the right simply
+   * do not exist for a reviewer.
+   */
+  .rn-scroll-x {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .rn-scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+
+  /*
+   * The app dropdown's own chevron.
+   *
+   * `appearance: none` takes the platform's arrow away with the platform's
+   * styling, so the control has to draw one. It lives here rather than in a
+   * style prop because none of it varies at runtime.
+   */
+  .board-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23626877' stroke-width='1.6' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+  }
+
+  .board-stage-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      var(--sb-canvas-dot) 1px,
+      transparent 1.2px
+    );
+    background-size: 16px 16px;
+  }
+
+  /*
+   * A note's prose. Plain HTML inside `Prose` and `Aside`, so a paragraph in
+   * a note is written as a paragraph; the measure and the type are set here
+   * once rather than on every element.
+   */
+  .board-note-prose {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--sb-ink-2);
+  }
+  /*
+   * Preflight already zeroes the margins on `p`, `ul` and `ol`. Resetting them
+   * again here would out-rank this rule — `.board-note-prose p` is more
+   * specific than `> * + *` — and run every paragraph into the one above it.
+   */
+  .board-note-prose > * + * {
+    margin-top: 0.75em;
+  }
+  .board-note-prose strong {
+    color: var(--sb-ink);
+    font-weight: 600;
+  }
+  .board-note-prose h3 {
+    margin: 1.25em 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--sb-ink);
+  }
+  /* Preflight strips list markers too; a list in prose keeps its numbers. */
+  .board-note-prose ul,
+  .board-note-prose ol {
+    padding-left: 1.4em;
+  }
+  .board-note-prose ul {
+    list-style-type: disc;
+  }
+  .board-note-prose ol {
+    list-style-type: decimal;
+  }
+  .board-note-prose li + li {
+    margin-top: 0.3em;
+  }
+  .board-note-prose li::marker {
+    color: var(--sb-ink-3);
+  }
+  .board-note-prose code {
+    font-family: var(--font-sb-mono);
+    font-size: 0.88em;
+    padding: 0.05em 0.3em;
+    border-radius: 3px;
+    background: var(--sb-paper-2);
+    color: var(--sb-ink);
+  }
+  .board-note-prose a {
+    color: var(--sb-accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .board-note-prose table {
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .board-note-prose th,
+  .board-note-prose td {
+    padding: 4px 10px 4px 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--sb-line-2);
+  }
+  .board-note-prose th {
+    font-family: var(--font-sb-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sb-ink-3);
+  }
+}
+
+/*
+ * Phones. The board was drawn for a desk;
+ * below 760px the area rail is a drawer behind the toolbar's menu button, and
+ * the filmstrip, stage, document list and record panel stack in one column
+ * that scrolls. Plain CSS after Tailwind's layers, so it wins over the
+ * components' fixed widths without editing them.
+ */
+.bd-menu,
+.bd-details,
+.bd-close,
+.bd-scrim {
+  display: none;
+}
+.bd-menu-bars {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 16px;
+}
+.bd-menu-bars i {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sb-ink);
+}
+@media (max-width: 760px) {
+  .bd-menu {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+  }
+  .bd-row {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .bd-main {
+    flex: none;
+    min-height: 0;
+  }
+  .bd-main .board-stage-grid {
+    flex: none;
+    height: 72vh;
+    min-height: 420px;
+    padding: 12px;
+  }
+  .bd-row > .bd-doclist {
+    width: auto;
+    max-height: 40vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--sb-line);
+  }
+  /* The record or spec panel: a drawer from the right, behind Details. */
+  .bd-details {
+    display: inline-flex;
+    min-height: 36px;
+    margin-left: auto;
+  }
+  .bd-row > .bd-panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 60;
+    width: min(320px, 90vw) !important;
+    overflow-y: auto;
+    border-left: 1px solid var(--sb-line);
+    transform: translateX(102%);
+    visibility: hidden;
+    transition: transform 0.2s ease;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+  }
+  .bd-viewer[data-phone-nav='details'] .bd-panel {
+    transform: none;
+    visibility: visible;
+  }
+  .bd-panel > .bd-close {
+    margin: 0 0 -4px auto;
+    flex: none;
+  }
+  .bd-rail {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60;
+    width: min(280px, 86vw) !important;
+    transform: translateX(-102%);
+    visibility: hidden;
+    transition: transform 0.2s ease;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+  }
+  .bd-viewer[data-phone-nav='areas'] .bd-rail {
+    transform: none;
+    visibility: visible;
+  }
+  .bd-viewer:not([data-phone-nav='closed']) .bd-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(10, 12, 20, 0.5);
+  }
+  .bd-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: 0 8px 4px auto;
+    font-size: 22px;
+    line-height: 1;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .bd-rail,
+  .bd-row > .bd-panel {
+    transition: none;
+  }
+}
+
+/* ---------- Blueprint chrome (design/10 B8) ---------- */
+/* What floats over the canvas: the canvas toolbar and popovers. Dark shadows
+   barely show, so in the dark they carry a line-strong border too. */
+.sb-float {
+  box-shadow: var(--sb-e2);
+  border: 1px solid transparent;
+}
+:root[data-theme='dark'] .sb-float,
+:root:not([data-theme='light']).system-dark .sb-float {
+  border-color: var(--sb-line-strong);
+}
+@keyframes sb-pop-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.sb-pop { animation: sb-pop-in 160ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.sb-kbd {
+  display: inline-block;
+  min-width: 28px;
+  padding: 0 4px;
+  text-align: center;
+  font: 11px var(--font-sb-mono);
+  color: var(--sb-ink-2);
+  background: var(--sb-surface-3);
+  border: 1px solid var(--sb-line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+/* Folding: the rail to 56 px of initials, the record panel away. Screen
+   changes never animate; folding does, 200 ms. Desk widths only: on phones
+   both are drawers. */
+.sb-fold { transition: width 200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (min-width: 761px) {
+  .bd-rail[data-folded] .rail-full { display: none; }
+  .bd-rail[data-folded] .rail-initials { display: inline; }
+  .bd-rail[data-folded] button { justify-content: center; padding-left: 0; padding-right: 0; }
+  .bd-panel[data-folded] { width: 0; border-left-width: 0; overflow: hidden; visibility: hidden; }
+}
+@media (max-width: 760px) {
+  .bd-fold { display: none; }
+  .bd-crumbs { display: none; }
+  .bd-toolbar { height: auto; grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; padding-top: 6px; padding-bottom: 6px; }
+  .bd-toolbar > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+}
+/* The strip fades where there's more to scroll. */
+.bd-strip[data-more-left] { mask-image: linear-gradient(to right, transparent 0, #000 24px); }
+.bd-strip[data-more-right] { mask-image: linear-gradient(to left, transparent 0, #000 24px); }
+.bd-strip[data-more-left][data-more-right] { mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%); }
+@media (prefers-reduced-motion: reduce) {
+  .sb-pop { animation: none; }
+  .sb-fold { transition: none; }
+}
+
+/* ---------- an app's notes as a Spec Board page (notes-main.tsx) ---------- */
+.nt-menu, .nt-close, .nt-scrim { display: none; }
+@media (max-width: 760px) {
+  .nt-menu { display: inline-flex; width: 36px; height: 36px; flex: none; }
+  .nt-app { display: none; }
+  .nt-rail {
+    position: fixed; inset: 0 auto 0 0; z-index: 40; width: min(300px, 86vw);
+    transform: translateX(-102%); visibility: hidden; transition: transform 0.2s ease;
+    padding-top: env(safe-area-inset-top, 0px); box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+  }
+  .nt-close { display: block; }
+  [data-drawer='open'] .nt-rail { transform: none; visibility: visible; }
+  [data-drawer='open'] .nt-scrim { display: block; position: fixed; inset: 0; z-index: 30; background: rgba(10, 12, 20, 0.45); }
+  .nt-page article { padding-left: 16px; padding-right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .nt-rail { transition: none; } }

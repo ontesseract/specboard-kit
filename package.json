@@ -1,0 +1,82 @@
+{
+  "name": "@ontesseract/specboard-kit",
+  "version": "0.1.0",
+  "description": "Draw, build and publish a Screens board from your own repository",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ontesseract/specboard-kit.git"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "specboard-kit": "./cli.mjs"
+  },
+  "exports": {
+    ".": "./index.ts",
+    "./types": "./types.ts",
+    "./sizes": "./sizes.ts",
+    "./design-system": "./design-system.ts",
+    "./variants.css": "./variants.css",
+    "./shadcn-theme.css": "./shadcn-theme.css",
+    "./build": "./build.mjs",
+    "./publish": "./publish.mjs",
+    "./design-system-source": "./design-system-source.mjs",
+    "./version": "./version.mjs",
+    "./source-limits": "./source-limits.mjs",
+    "./sources": "./sources.mjs",
+    "./frame/callout": "./frame/callout.tsx",
+    "./frame/change": "./frame/change.tsx",
+    "./frame/device-frame": "./frame/device-frame.tsx",
+    "./frame/drawing-context": "./frame/drawing-context.ts",
+    "./frame/go": "./frame/go.tsx",
+    "./frame/rn": "./frame/rn.tsx",
+    "./note/diagram": "./note/diagram.tsx",
+    "./note/note-context": "./note/note-context.ts",
+    "./note/note": "./note/note.tsx"
+  },
+  "files": [
+    "build.mjs",
+    "cli.mjs",
+    "design-system-source.mjs",
+    "design-system.ts",
+    "index.ts",
+    "publish-build.mjs",
+    "publish.mjs",
+    "shadcn-theme.css",
+    "sizes.ts",
+    "source-limits.mjs",
+    "sources.mjs",
+    "types.ts",
+    "variants.css",
+    "version.mjs",
+    "frame/",
+    "note/",
+    "viewer/"
+  ],
+  "scripts": {
+    "build": "node cli.mjs build --config test/fixture/board.config.json --out dist",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tailwindcss/node": "4.2.1",
+    "@tailwindcss/oxide": "4.2.1",
+    "clsx": "2.1.1",
+    "esbuild": "0.27.7",
+    "lucide-react": "0.555.0",
+    "postcss": "8.5.32",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "tailwind-merge": "3.5.0",
+    "tailwindcss": "4.2.1"
+  },
+  "devDependencies": {
+    "vite": "7.3.1",
+    "vitest": "5.0.5"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
